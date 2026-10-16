@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui>
+    <stylesheet location="pichuhouse_client:lss/common_shop.lss"/>
+
+    <root class="panel_stroke">
+        <element class="panel_bg">
+
+            <!-- ===== Header ===== -->
+            <element id="header">
+                <element id="title" class="row">
+                    <!-- 아이템 아이콘은 LSS 로 표현할 수 없어 코드에서 설정 (CommonShopUI.onCreate) -->
+                    <element id="title_icon"/>
+                    <label class="fit">상점</label>
+                </element>
+
+                <element class="header_right">
+                    <element class="balance_panel row">
+                        <element class="icon icon-xs"/>
+                        <label id="current_balance" class="fit">0</label>
+                    </element>
+                </element>
+
+                <button id="exit_button" text="X"/>
+            </element>
+
+            <!-- ===== Body ===== -->
+            <element class="body">
+
+                <!-- 카테고리 -->
+                <element id="side_panel" class="side_panel">
+                    <button id="category_all_btn" class="side_panel_button side_panel_button_active" text="전체">
+                        <label class="category_star fit">★</label>
+                    </button>
+                    <button id="category_mine_btn" class="side_panel_button" text="광물">
+                        <element class="category_icon"/>
+                    </button>
+                </element>
+
+                <!-- 아이템 목록 -->
+                <element id="main_panel" class="main_panel">
+                    <element id="search_bar">
+                        <text-field id="search_field" focusable="true" value=""/>
+                        <selector id="sort" class="sort" default-value="기본순">
+                            <candidate>기본순</candidate>
+                            <candidate>가격순 ⬆</candidate>
+                            <candidate>가격순 ⬇</candidate>
+                        </selector>
+                    </element>
+
+                    <element class="list_area">
+                        <scroller-view id="view">
+                            <!-- 아이템 템플릿 (코드에서 복사해서 사용) -->
+                            <button id="_item" class="items" text="">
+                                <element id="item_icon"/>
+                                <label id="item_display" class="fit">잔디 블록</label>
+                                <element class="price_row row">
+                                    <element class="icon"/>
+                                    <text class="price_label buy fit">구매</text>
+                                    <element class="spacer"/>
+                                    <element class="icon currency"/>
+                                    <text id="buy_price" class="price_value fit">1,000</text>
+                                </element>
+                                <element class="price_row row">
+                                    <element class="icon"/>
+                                    <text class="price_label sell fit">판매</text>
+                                    <element class="spacer"/>
+                                    <element class="icon currency"/>
+                                    <text id="sell_price" class="price_value fit">1,000</text>
+                                </element>
+                            </button>
+                        </scroller-view>
+
+                        <label id="view_empty" class="placeholder_text">비었음 !</label>
+                    </element>
+                </element>
+
+                <!-- 상세 정보 -->
+                <element id="details_panel" class="main_panel">
+                    <element id="details">
+                        <scene class="details_preview"/>
+                        <label id="details_name" class="details_name">#N/A</label>
+                        <label id="details_desc" class="details_desc">#N/A</label>
+
+                        <element class="amount_row side_panel">
+                            <button id="add_amount" class="details_button" text="+"/>
+                            <label id="amount_value" class="amount_value">0</label>
+                            <button id="sub_amount" class="details_button" text="-"/>
+                        </element>
+
+                        <element class="preset_row side_panel">
+                            <button id="add_amount_16" class="details_button" text="+16"/>
+                            <button id="add_amount_64" class="details_button" text="+64"/>
+                            <button id="reset_amount" class="details_button" text="초기화"/>
+                            <button id="max_amount" class="details_button" text="최대"/>
+                        </element>
+
+                        <element class="trade_row">
+                            <!-- 구매 -->
+                            <element class="trade_panel side_panel">
+                                <element class="trade_info">
+                                    <element class="trade_stats">
+                                        <element class="stat_row row">
+                                            <element class="icon icon-sm"/>
+                                            <text class="trade_title buy fit">구매</text>
+                                        </element>
+                                        <element class="stat_row total row">
+                                            <element class="icon icon-md"/>
+                                            <text id="buy_total" class="fit">0</text>
+                                        </element>
+                                        <element class="stat_row row">
+                                            <text class="muted fit">단가:</text>
+                                            <element class="icon icon-sm"/>
+                                            <text id="buy_unit_price" class="muted fit">0</text>
+                                        </element>
+                                        <element class="stat_row row">
+                                            <text class="muted fit">잔액:</text>
+                                            <element class="icon icon-sm"/>
+                                            <text id="buy_balance" class="muted fit">0</text>
+                                        </element>
+                                    </element>
+                                </element>
+                                <button id="buy_button" class="trade_button" text="구매"/>
+                            </element>
+
+                            <!-- 판매 -->
+                            <element class="trade_panel side_panel">
+                                <element class="trade_info">
+                                    <element class="trade_stats">
+                                        <element class="stat_row row">
+                                            <element class="icon icon-sm"/>
+                                            <text class="trade_title sell fit">판매</text>
+                                        </element>
+                                        <element class="stat_row total row">
+                                            <element class="icon icon-md"/>
+                                            <text id="sell_total" class="fit">0</text>
+                                        </element>
+                                        <element class="stat_row row">
+                                            <text class="muted fit">단가:</text>
+                                            <element class="icon icon-sm"/>
+                                            <text id="sell_unit_price" class="muted fit">0</text>
+                                        </element>
+                                        <element class="stat_row row">
+                                            <text class="muted fit">잔액:</text>
+                                            <element class="icon icon-sm"/>
+                                            <text id="sell_balance" class="muted fit">0</text>
+                                        </element>
+                                    </element>
+                                </element>
+                                <button id="sell_button" class="trade_button" text="판매"/>
+                            </element>
+                        </element>
+                    </element>
+
+                    <label id="details_empty" class="placeholder_text">아이템을 선택해주세요!</label>
+                </element>
+            </element>
+        </element>
+    </root>
+</ui>

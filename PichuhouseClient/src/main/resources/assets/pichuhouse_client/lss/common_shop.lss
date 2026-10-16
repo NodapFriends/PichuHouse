@@ -1,0 +1,497 @@
+/* =========================================================
+ * Base
+ * ========================================================= */
+
+.__root__ {
+    background: #6f000000;
+}
+
+text-area, text, text-field, label {
+    text-shadow: false;
+    font: pichuhouse_client:bmjua_ttf;
+    text-color: #32323D;
+    font-size: 7;
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.fit {
+    adaptive-width: true;
+    adaptive-height: true;
+}
+
+.icon {
+    aspect-rate: 1;
+    background: sprite(ldlib2:textures/test_icon.png);
+}
+
+.icon-xs { width: 6; height: 6; }
+.icon-sm { width: 7; height: 7; padding-all: 3; }
+.icon-md { width: 9; height: 9; padding-all: 3; }
+
+.muted {
+    text-color: #FF7F7F7F;
+}
+
+.placeholder_text {
+    font-size: 5;
+    text-color: #FF7F7F7F;
+    vertical-align: center;
+    horizontal-align: center;
+    height: stretch;
+}
+
+
+/* =========================================================
+ * Frame
+ * ========================================================= */
+
+.panel_stroke {
+    width: 401;
+    height: 250;
+    padding-all: 4;
+    gap-all: 4;
+    justify-content: center;
+    background: rect(#8f877671, 4, 1, #8f4F423C);
+}
+
+.panel_bg {
+    flex-direction: column;
+    height: stretch;
+    background: rect(#F5EEE8, 4);
+}
+
+.main_panel {
+    background: rect(#FDF8F5, 4, 1, #EFE6E1);
+}
+
+.side_panel {
+    background: rect(#EFE8E0, 4);
+}
+
+
+/* =========================================================
+ * Header
+ * ========================================================= */
+
+#header {
+    flex-direction: row;
+    align-items: center;
+    padding-horizontal: 6;
+    height: 7.5%;
+}
+
+#title {
+    gap-all: 5;
+}
+
+#title_icon {
+    width: 10;
+    aspect-rate: 1;
+}
+
+#title > label {
+    font-size: 10;
+}
+
+.header_right {
+    flex-direction: row-reverse;
+    align-items: center;
+    width: stretch;
+    padding-horizontal: 6;
+    gap-all: 4;
+}
+
+.balance_panel {
+    height: 9;
+    padding-horizontal: 4;
+    gap-all: 4;
+    background: rect(#FDF8F5, 6);
+}
+
+#current_balance {
+    font-size: 6;
+}
+
+#exit_button {
+    height: 10;
+    aspect-rate: 1;
+    base-background: rect(#FDF8F5, 2);
+    hover-background: rect(#FDF8F5, 2, 1, #EFE6E1);
+    pressed-background: rect(#EFE8E0, 2, 1, #EFE6E1);
+}
+
+
+/* =========================================================
+ * Body / Category side panel
+ * ========================================================= */
+
+.body {
+    flex: 1;
+    flex-direction: row;
+    padding-all: 4;
+    padding-top: 0;
+    gap-all: 4;
+}
+
+#side_panel {
+    width: 17.5%;
+    padding-all: 4;
+    gap-all: 4;
+}
+
+.side_panel_button {
+    height: 20px;
+    padding-all: 0;
+    gap-all: 4;
+    align-items: center;
+    base-background: rect(#F3EDE7, 4);
+    hover-background: rect(#F0EAE4, 4, 1, #CFC9C4);
+    pressed-background: rect(#F0EAE4, 4, 1, #CFC9C4);
+}
+
+.side_panel_button_active {
+    base-background: rect(#EE7893, 4);
+    hover-background: rect(#EE7893, 4);
+    pressed-background: rect(#EE7893, 4);
+}
+
+.side_panel_button > text {
+    padding-all: 3;
+    adaptive-width: true;
+    adaptive-height: false;
+    vertical-align: center;
+    height: stretch;
+}
+
+#category_all_btn > text  { margin-horizontal: -3; }
+#category_mine_btn > text { margin-horizontal: -2; }
+
+.category_star {
+    font-size: 9;
+    text-color: #FFFFC300;
+    height: auto;
+}
+
+.category_icon {
+    padding-all: 4;
+}
+
+#category_mine_btn > .category_icon {
+    background: file(./ldlib2/assets/ldlib2/resources/global/common_shop/shop_mine_icon.texture.nbt);
+}
+
+
+/* =========================================================
+ * Main panel (search + item list)
+ * ========================================================= */
+
+#main_panel {
+    flex: 1;
+}
+
+#search_bar {
+    flex-direction: row;
+    height: 20;
+    padding-all: 4;
+    gap-all: 4;
+}
+
+#search_field {
+    width: stretch;
+    font-size: 6;
+    text-shadow: true;
+    placeholder: 🔍 아이템을 검색하세요...;
+    background: rect(#F9F5F1, 4, 1, #EFE8E3);
+}
+
+.list_area {
+    height: 80%;
+}
+
+#view {
+    scroller-view-mode: vertical;
+    display: none;
+    adaptive-width: false;
+    adaptive-height: false;
+    height: 100%;
+}
+
+#view .__scroller_view_view-port__ {
+    background: #00ffffff;
+}
+
+#view .__scroller_view_view-container__ {
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: 100%;
+}
+
+#view .__scroller_view_vertical-scroller__ {
+    display: none;
+    width: 5;
+    scroll-bar-size: 100;
+}
+
+#view .__scroller_view_horizontal-scroller__ {
+    display: none;
+    scroll-bar-size: 100;
+}
+
+
+/* ---- sort selector ---- */
+
+.sort {
+    padding-all: 0;
+    height: fit-content;
+    width: 38px;
+    background: rect(#F9F3EF, 4);
+}
+
+.sort > * {
+    margin-left: 2;
+    padding-all: 0;
+    padding-right: 4;
+}
+
+.sort > * > .__selector_list-view__ {
+    padding-all: 0;
+    background: rect(#F9F3EF, 4);
+}
+
+.sort > * > * > label {
+    text-color: #32323D;
+    text-shadow: false;
+    font-size: 5;
+    vertical-align: center;
+    horizontal-align: center;
+    text-wrap: none;
+    padding-all: 0;
+}
+
+.__selector_dialog__ {
+    background: rect(#F9F3EF, 4);
+    padding-all: 0;
+}
+
+.__selector_dialog__ > * > * > label {
+    font-size: 5;
+    vertical-align: center;
+    horizontal-align: center;
+    padding-all: 0;
+    text-wrap: none;
+}
+
+.__selector_list-view__ {
+    padding-all: 0;
+    background: rect(#F9F3EF, 4);
+    font-size: 4;
+}
+
+
+/* =========================================================
+ * Item card (#_item 템플릿)
+ * ========================================================= */
+
+#_item {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 33%;
+    height: 33%;
+    padding-all: 0;
+    gap-all: 2;
+}
+
+.items {
+    base-background: rect(#FBF6F2, 4, 1, #F4EDE8);
+    hover-background: rect(#FBF6F2, 4, 1, #CFC9C4);
+    pressed-background: rect(#FBF6F2, 4, 1, #CFC9C4);
+}
+
+.items.selected {
+    base-background: rect(#FBF6F2, 4, 1, #EE7893);
+    hover-background: rect(#FBF6F2, 4, 1, #EE7893);
+    pressed-background: rect(#FBF6F2, 4, 1, #EE7893);
+}
+
+#item_icon {
+    width: 30%;
+    aspect-rate: 1;
+}
+
+.price_row {
+    width: 100%;
+    padding-horizontal: 5;
+    gap-all: 2%;
+}
+
+.price_row > .icon {
+    padding-all: 2;
+}
+
+.price_row > .icon.currency {
+    padding-all: 3;
+}
+
+.price_label, .price_value {
+    font-size: 5;
+}
+
+.price_label.buy  { text-color: #FF41C114; }
+.price_label.sell { text-color: #FFE02E2E; }
+
+.spacer {
+    width: stretch;
+    height: 0;
+}
+
+
+/* =========================================================
+ * Details panel
+ * ========================================================= */
+
+#details_panel {
+    width: 30%;
+}
+
+#details {
+    display: none;
+    height: stretch;
+    padding-all: 6;
+    padding-bottom: 16;
+    gap-all: 4;
+}
+
+.details_preview {
+    height: 30%;
+}
+
+.details_name {
+    adaptive-height: true;
+    horizontal-align: center;
+}
+
+.details_desc {
+    adaptive-height: true;
+    padding-top: -5;
+    font-size: 5;
+    text-color: #FFD4D4D4;
+    horizontal-align: center;
+}
+
+.details_button {
+    margin-all: 2;
+    base-background: rect(#FDF8F5, 2);
+    hover-background: rect(#FDF8F5, 2);
+    pressed-background: rect(#FDF8F5, 2);
+}
+
+.amount_row {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 15;
+    gap-all: 4;
+}
+
+.amount_row > .details_button {
+    height: 10;
+}
+
+.amount_value {
+    width: stretch;
+    height: stretch;
+    adaptive-height: true;
+    vertical-align: center;
+    horizontal-align: center;
+}
+
+.preset_row {
+    flex-direction: row;
+    justify-content: center;
+    height: 15;
+}
+
+.preset_row > .details_button {
+    align-self: center;
+    width: 20%;
+    height: 11;
+}
+
+#reset_amount > text {
+    font-size: 5;
+}
+
+.trade_row {
+    flex-direction: row;
+    height: stretch;
+    gap-all: 4;
+}
+
+.trade_panel {
+    width: stretch;
+    height: stretch;
+    padding-all: 4;
+    gap-all: 4;
+}
+
+.trade_info {
+    height: stretch;
+}
+
+.trade_stats {
+    align-items: center;
+    padding-horizontal: 4;
+    gap-all: 2;
+}
+
+.stat_row {
+    gap-all: 4;
+}
+
+.stat_row.total {
+    padding-all: 2;
+}
+
+.stat_row.total > text {
+    font-size: 9;
+}
+
+.trade_title.buy  { text-color: #FF00FF6E; }
+.trade_title.sell { text-color: #FFD24848; }
+
+.trade_button {
+    align-self: center;
+    width: 80%;
+    height: 20%;
+    margin-all: 2;
+}
+
+.trade_button > text {
+    text-color: #FFFFFFFF;
+}
+
+
+/* =========================================================
+ * Scroller skin
+ * ========================================================= */
+
+.__scroller_head_button__, .__scroller_tail_button__ {
+    width: 0px;
+    height: 0px;
+    padding-all: 0;
+}
+
+.__scroller_scroll_container__ {
+    background: rect(#F9F3EF, 2);
+}
+
+.__scroller_scroll_bar__ {
+    base-background: rect(#EFE8E0, 2);
+    hover-background: rect(#EFE8E0, 2);
+    pressed-background: rect(#EFE8E0, 2);
+}
