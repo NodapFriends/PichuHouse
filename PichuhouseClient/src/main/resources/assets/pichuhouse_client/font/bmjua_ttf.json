@@ -1,0 +1,12 @@
+{
+    "providers": [
+        {
+            "type": "ttf",
+            "file": "pichuhouse_client:bmjua_ttf.ttf",
+			"shift": [0, 0],
+			"size": 9.0,
+			"oversample": 16,
+			"skip": ""
+        }
+	]
+}

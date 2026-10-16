@@ -42,8 +42,25 @@ subprojects {
     repositories {
         // Add KFF Maven repository
         maven {
+            name = "cobblemonSnapshots"
+            url = uri("https://artefacts.cobblemon.com/snapshots")
+        }
+        maven {
+            name = "cobblemon"
+            url = uri("https://artefacts.cobblemon.com/releases")
+        }
+        maven { url = "https://maven.firstdark.dev/snapshots" }
+        maven {
             name = 'Kotlin for Forge'
             url = 'https://thedarkcolour.github.io/KotlinForForge/'
+        }
+        maven {
+            name = "Modrinth"
+            url = "https://api.modrinth.com/maven"
+        }
+        maven {
+            name = "GeckoLib"
+            url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
         }
     }
 
@@ -129,28 +146,15 @@ subprojects {
     }
 
     dependencies {
-        // Example optional mod dependency with JEI
-        // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-        // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-        // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-        // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-        // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
-
-        // Example mod dependency using a mod jar from ./libs with a flat dir repository
-        // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
-        // The group id is ignored when searching -- in this case, it is "blank"
-        // implementation "blank:coolmod-${mc_version}:${coolmod_version}"
-
-        // Example mod dependency using a file as dependency
-        // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
-
-        // Example project dependency using a sister or child project:
-        // implementation project(":myproject")
-
-        // For more info:
-        // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
-        // http://www.gradle.org/docs/current/userguide/dependency_management.html
         implementation 'thedarkcolour:kotlinforforge-neoforge:5.10.0'
+        implementation("com.cobblemon:neoforge:${cobblemon_version}")
+        implementation("maven.modrinth:SszvX85I:${megashowdown_version}")
+
+        implementation("com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all")
+
+        // Cutscene: model animation (GeckoLib) + VFX (Photon2)
+        implementation("software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}")
+        implementation("com.lowdragmc.photon:photon-neoforge-${minecraft_version}:${photon_version}:all")
     }
 
     tasks.withType(JavaCompile).configureEach {

@@ -1,0 +1,42 @@
+base {
+    archivesName = mod_name
+}
+
+version = mod_version
+
+// This block of code expands all declared replace properties in the specified resource targets.
+// A missing property will result in an error. Properties are expanded using ${} Groovy notation.
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+// Include the output of "generateModMetadata" as an input directory for the build
+// this works with both building through Gradle and the IDE.
+sourceSets.main.resources.srcDir generateModMetadata
+// To avoid having to run "generateModMetadata" manually, make it run on every project reload
+neoForge.ideSyncTask generateModMetadata
+
+dependencies {
+    implementation project(":PichuhouseClient")
+
+    // DB: 실제 서버에서도 동작하도록 모드 jar 안에 같이 넣는다 (jar-in-jar)
+    // jarJar 는 전이 의존성을 넣지 않으므로, 모듈 해석에 꼭 필요한 것만 직접 지정한다.
+    jarJar(implementation("com.zaxxer:HikariCP:5.1.0"))
+    jarJar(implementation("org.mariadb.jdbc:mariadb-java-client:3.4.1"))
+
+    // mariadb 의 module-info 가 `requires waffle.jna` (필수)로 선언되어 있어 없으면 서버가 뜨지 않는다.
+    // 자동 모듈이라 waffle 자체 의존성(jna, caffeine 등)은 필요 없음 → transitive = false
+    jarJar(implementation("com.github.waffle:waffle-jna:3.3.0") { transitive = false })
+}

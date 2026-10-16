@@ -9,5 +9,8 @@
   "pichuhouse_client.configuration.items": "Item List",
   "pichuhouse_client.configuration.logDirtBlock": "Log Dirt Block",
   "pichuhouse_client.configuration.magicNumberIntroduction": "Magic Number Text",
-  "pichuhouse_client.configuration.magicNumber": "Magic Number"
+  "pichuhouse_client.configuration.magicNumber": "Magic Number",
+
+  "key.categories.pichuhouse_client": "Pichuhouse",
+  "key.pichuhouse_client.quick_menu": "Open Quick Menu"
 }
