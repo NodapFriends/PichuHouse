@@ -1,0 +1,14 @@
+{
+  "ui_animation.window": "애니메이션",
+  "ui_animation.open_window": "애니메이션 창 열기",
+  "ui_animation.add_clip": "새 클립",
+  "ui_animation.remove_clip": "이 클립 삭제",
+  "ui_animation.rename_clip": "이 클립 이름 변경",
+  "ui_animation.to_start": "처음으로",
+  "ui_animation.to_end": "끝으로",
+  "ui_animation.add_track": "계층에서 선택한 요소에 트랙 추가 (선택이 없으면 애니메이터의 부모)",
+  "ui_animation.add_event": "재생 헤드 위치에 애니메이션 이벤트 추가",
+  "ui_animation.mute_track": "트랙 켜기 / 끄기",
+  "ui_animation.add_key": "재생 헤드 위치에 키 추가",
+  "ui_animation.remove_track": "이 트랙 삭제"
+}

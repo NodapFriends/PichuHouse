@@ -9,3 +9,4 @@ plugins {
 }
 include 'PichuhouseClient'
 include 'PichuhouseServer'
+include 'LDLibUIAnimation'

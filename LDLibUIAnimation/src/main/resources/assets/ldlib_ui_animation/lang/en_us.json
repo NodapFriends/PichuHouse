@@ -1,0 +1,14 @@
+{
+  "ui_animation.window": "Animation",
+  "ui_animation.open_window": "Open Animation Window",
+  "ui_animation.add_clip": "New clip",
+  "ui_animation.remove_clip": "Delete this clip",
+  "ui_animation.rename_clip": "Rename this clip",
+  "ui_animation.to_start": "Go to start",
+  "ui_animation.to_end": "Go to end",
+  "ui_animation.add_track": "Add a track for the element selected in the hierarchy (animator's parent if none)",
+  "ui_animation.add_event": "Add an animation event at the playhead",
+  "ui_animation.mute_track": "Enable / disable this track",
+  "ui_animation.add_key": "Add a key at the playhead",
+  "ui_animation.remove_track": "Delete this track"
+}

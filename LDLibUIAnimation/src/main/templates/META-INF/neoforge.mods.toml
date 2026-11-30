@@ -1,0 +1,35 @@
+modLoader="javafml"
+# javafml follows the FML major (4.x on NeoForge 21.1); the shared loader_version_range is for kotlinforforge
+loaderVersion="[4,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Cupelt"
+description='''
+LDLib2 plugin: Unity-style UI Animation Control.
+Adds the "ui-animator" element and an Animation timeline window to the LDLib2 UI editor.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="ldlib2"
+    type="required"
+    versionRange="[2.2.42,)"
+    ordering="AFTER"
+    side="BOTH"
